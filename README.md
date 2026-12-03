@@ -1,24 +1,22 @@
 # Papercut
 
-Papercut is a privacy-first image and PDF converter that runs entirely in the browser. Users can convert, combine, reorder, and export files without uploading document contents to a server.
+Convert photos to PDF and PDF pages to images, right in your browser. Files never leave your device: there is no server to upload them to.
 
-**Repository:** <https://github.com/colin-110/papercut>
+**[Try it](https://colin-110-papercut.vercel.app)**: no account needed.
 
-## What It Does
+![Papercut](docs/screenshot.jpg)
 
-- Converts images to PDF.
-- Merges PDF files into one PDF.
-- Renders PDF pages to JPG, PNG, or WEBP.
-- Converts batches of images into a downloadable ZIP archive.
-- Supports PDF, JPG, JPEG, PNG, WEBP, GIF, and SVG input.
-- Provides local quality controls, file ordering, and file removal.
-- Rejects unsupported files and files larger than 250 MB.
+## What it does
 
-## Privacy Model
+- Turns images into a PDF, and merges PDFs into one.
+- Renders PDF pages to JPG, PNG or WEBP.
+- Converts batches of images and downloads them as a ZIP.
+- Reads PDF, JPG, PNG, WEBP, GIF and SVG, with quality controls, reordering and removal.
+- Rejects unsupported files and files over 250 MB.
 
-Papercut has no file-upload API or processing backend. Files are read by browser APIs and processed locally with PDF.js, pdf-lib, Canvas, and JSZip. Exported files are downloaded directly by the browser.
+## Privacy
 
-The privacy promise applies to the application code in this repository. Production operators should also avoid analytics or session replay on the editor, avoid third-party scripts that receive document data, serve the site over HTTPS, configure a restrictive Content Security Policy, and publish a privacy policy that accurately describes hosting logs.
+There is no upload API or processing backend. Files are read with browser APIs and processed locally with PDF.js, pdf-lib, Canvas and JSZip, and the results are downloaded straight from the browser.
 
 ## Run Locally
 
@@ -54,31 +52,17 @@ Browser UI
 
 There is no application server in the conversion path. `src/App.tsx` owns the workflow and conversion pipeline. `src/Papercut.css` owns the product styling. `.github/workflows/ci.yml` runs lint and production build checks on pushes and pull requests.
 
-## Production Hosting
+## Hosting
 
-Papercut can be hosted on any static hosting provider. The production output is the `dist/` directory.
+The live app is on Vercel. Papercut can be hosted on any static host. The production output is the `dist/` directory.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting, security headers, and the go-live checklist. See [PRIVACY.md](PRIVACY.md) for a privacy notice template to complete before launch.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for security headers.
 
 For Cloudflare Pages, Netlify, or Vercel use:
 
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node.js version: `22`
-
-For GitHub Pages, decide whether the public URL is a project path such as `https://colin-110.github.io/papercut/` or a custom domain, then configure Vite's `base` value before deploying. Check that the PDF.js worker and application assets load from the final public URL.
-
-### Production checklist
-
-- Confirm `npm ci`, `npm run lint`, and `npm run build` pass.
-- Test image-to-PDF, PDF-to-image, multi-page PDF, and batch export.
-- Test Chrome, Firefox, Safari, and a mobile browser.
-- Confirm downloads work with HTTPS and large files.
-- Check that the PDF.js worker loads successfully.
-- Add a restrictive CSP without blocking the worker or blob downloads.
-- Add a visible support/contact path for users.
-- Monitor uptime and JavaScript errors without capturing document contents.
-- Publish `SECURITY.md` and a privacy policy before inviting real users.
 
 ## Contributing
 
